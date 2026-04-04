@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis - Smart Stock</title>
+    <!-- Boxicons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 350px;
+            width: 100%;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chart-container-small {
+            position: relative;
+            height: 250px;
+            width: 100%;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (max-width: 1200px) {
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+            .chart-container {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .charts-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            .chart-container,
+            .chart-container-small {
+                height: 250px;
+            }
+        }
+
+        .metric-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .metric-card {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .metric-title {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+        }
+
+        .metric-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .metric-change {
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .change-up { color: var(--accent-success); }
+        .change-down { color: var(--accent-danger); }
+
+        /* Chart specific styles */
+        canvas {
+            max-width: 100% !important;
+            height: 100% !important;
+            width: 100% !important;
+        }
+
+        .glass-card {
+            overflow: hidden;
+        }
+
+        /* Loading state */
+        .chart-loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            width: 100%;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+    </style>
+</head>
+<body>
+    <div id="app" class="app-container">
+        
+        <div class="metric-cards delay-1">
+            <div class="glass-card metric-card">
+                <div class="metric-title">Total Revenue</div>
+                <div class="metric-value">₹84,230.00</div>
+                <div class="metric-change change-up"><i class='bx bx-trending-up'></i> +12.5% this month</div>
+            </div>
+            <div class="glass-card metric-card">
+                <div class="metric-title">Units Sold</div>
+                <div class="metric-value">1,452</div>
+                <div class="metric-change change-up"><i class='bx bx-trending-up'></i> +5.2% this month</div>
+            </div>
+            <div class="glass-card metric-card">
+                <div class="metric-title">Returns</div>
+                <div class="metric-value">34</div>
+                <div class="metric-change change-down"><i class='bx bx-trending-down'></i> -2.1% this month</div>
+            </div>
+            <div class="glass-card metric-card">
+                <div class="metric-title">Net Margin</div>
+                <div class="metric-value">24.5%</div>
+                <div class="metric-change change-up"><i class='bx bx-trending-up'></i> +1.1% this month</div>
+            </div>
+        </div>
+
+        <div class="charts-grid delay-2">
+            <div class="glass-card" style="padding: 24px;">
+                <h3 style="margin-bottom: 20px;">Revenue Overview (Trailing 7 Months)</h3>
+                <div class="chart-container">
+                    <canvas id="revenueChart"></canvas>
+                </div>
+            </div>
+
+            <div class="glass-card" style="padding: 24px;">
+                <h3 style="margin-bottom: 20px;">Sales by Category</h3>
+                <div class="chart-container" style="display: flex; justify-content: center; align-items: center;">
+                    <canvas id="categoryChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card delay-3" style="padding: 24px;">
+            <h3 style="margin-bottom: 20px;">Stock Levels vs Forecast</h3>
+            <div class="chart-container-small">
+                <canvas id="stockChart"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/analysis.js"></script>
+</body>
+</html>

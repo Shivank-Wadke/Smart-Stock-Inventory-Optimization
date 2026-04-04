@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reviews - Smart Stock</title>
+    <!-- Boxicons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .reviews-layout {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 24px;
+        }
+
+        @media (max-width: 900px) {
+            .reviews-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .rating-overview {
+            padding: 24px;
+            text-align: center;
+        }
+
+        .big-rating {
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .stars {
+            color: #f6d365;
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+
+        .total-reviews {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 24px;
+        }
+
+        .progress-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .progress-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.85rem;
+        }
+
+        .progress-track {
+            flex: 1;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #f6d365;
+            border-radius: var(--radius-full);
+        }
+
+        .reviews-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .review-card {
+            padding: 20px;
+            display: flex;
+            gap: 16px;
+        }
+
+        .reviewer-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-tertiary), var(--accent-secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .review-content {
+            flex: 1;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .reviewer-name {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .review-date {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .review-product {
+            font-size: 0.8rem;
+            color: var(--accent-primary);
+            margin-bottom: 8px;
+            display: inline-block;
+            background: rgba(0, 242, 254, 0.1);
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .review-text {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div id="app" class="app-container">
+        
+        <div class="reviews-layout">
+            
+            <!-- Context & Stats -->
+            <div class="glass-card rating-overview delay-1">
+                <h3 style="text-align: left; margin-bottom: 24px;">Store Rating</h3>
+                <div class="big-rating">4.8</div>
+                <div class="stars">
+                    <i class='bx bxs-star'></i>
+                    <i class='bx bxs-star'></i>
+                    <i class='bx bxs-star'></i>
+                    <i class='bx bxs-star'></i>
+                    <i class='bx bxs-star-half'></i>
+                </div>
+                <div class="total-reviews">Based on 1,248 reviews</div>
+
+                <div class="progress-bars text-left">
+                    <div class="progress-row">
+                        <span>5 <i class='bx bxs-star'></i></span>
+                        <div class="progress-track"><div class="progress-fill" style="width: 80%;"></div></div>
+                        <span>1.0k</span>
+                    </div>
+                    <div class="progress-row">
+                        <span>4 <i class='bx bxs-star'></i></span>
+                        <div class="progress-track"><div class="progress-fill" style="width: 15%;"></div></div>
+                        <span>180</span>
+                    </div>
+                    <div class="progress-row">
+                        <span>3 <i class='bx bxs-star'></i></span>
+                        <div class="progress-track"><div class="progress-fill" style="width: 5%;"></div></div>
+                        <span>50</span>
+                    </div>
+                    <div class="progress-row">
+                        <span>2 <i class='bx bxs-star'></i></span>
+                        <div class="progress-track"><div class="progress-fill" style="width: 2%;"></div></div>
+                        <span>12</span>
+                    </div>
+                    <div class="progress-row">
+                        <span>1 <i class='bx bxs-star'></i></span>
+                        <div class="progress-track"><div class="progress-fill" style="width: 1%;"></div></div>
+                        <span>6</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- List of Reviews -->
+            <div class="reviews-list delay-2">
+                
+                <div class="glass-card review-card">
+                    <div class="reviewer-avatar">JD</div>
+                    <div class="review-content">
+                        <div class="review-header">
+                            <span class="reviewer-name">Jane Doe</span>
+                            <span class="review-date">2 days ago</span>
+                        </div>
+                        <div class="stars" style="font-size: 1rem; margin-bottom: 4px;">
+                            <i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                        </div>
+                        <div class="review-product">MacBook Pro M2</div>
+                        <p class="review-text">Absolutely incredible product. Arrived in perfect condition and the performance is unmatched. Will definitely be ordering from this store again!</p>
+                    </div>
+                </div>
+
+                <div class="glass-card review-card">
+                    <div class="reviewer-avatar" style="background: linear-gradient(135deg, #00b09b, #96c93d);">MS</div>
+                    <div class="review-content">
+                        <div class="review-header">
+                            <span class="reviewer-name">Mike Smith</span>
+                            <span class="review-date">4 days ago</span>
+                        </div>
+                        <div class="stars" style="font-size: 1rem; margin-bottom: 4px;">
+                            <i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bx-star'></i>
+                        </div>
+                        <div class="review-product">Sony WH-1000XM5</div>
+                        <p class="review-text">Great headphones, the noise cancellation is superb. Box had a tiny dent but product was totally fine.</p>
+                    </div>
+                </div>
+
+                <div class="glass-card review-card">
+                    <div class="reviewer-avatar" style="background: linear-gradient(135deg, #fe5196, #f77062);">AL</div>
+                    <div class="review-content">
+                        <div class="review-header">
+                            <span class="reviewer-name">Alice Lee</span>
+                            <span class="review-date">1 week ago</span>
+                        </div>
+                        <div class="stars" style="font-size: 1rem; margin-bottom: 4px;">
+                            <i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star-half'></i>
+                        </div>
+                        <div class="review-product">Yoga Mat Pro</div>
+                        <p class="review-text">Very comfortable and thick, does not slip on wooden floors. Highly recommended for daily practice.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            AppLayout.init('reviews', 'Customer Reviews');
+        });
+    </script>
+</body>
+</html>

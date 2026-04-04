@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alerts - Smart Stock</title>
+    <!-- Boxicons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .alerts-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        @media (max-width: 900px) {
+            .alerts-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Compose Section */
+        .compose-section {
+            padding: 24px;
+        }
+
+        .alert-type-selector {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .type-btn {
+            flex: 1;
+            padding: 12px;
+            background: var(--bg-glass);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .type-btn.active.info { background: rgba(0, 242, 254, 0.1); border-color: var(--accent-primary); color: var(--accent-primary); }
+        .type-btn.active.warning { background: rgba(246, 211, 101, 0.1); border-color: var(--accent-warning); color: var(--accent-warning); }
+        .type-btn.active.urgent { background: rgba(254, 81, 150, 0.1); border-color: var(--accent-danger); color: var(--accent-danger); }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Inbox Section */
+        .inbox-section {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            max-height: calc(100vh - 120px);
+            overflow-y: auto;
+        }
+
+        .alert-card {
+            padding: 16px;
+            background: rgba(0,0,0,0.2);
+            border-radius: var(--radius-sm);
+            border-left: 4px solid transparent;
+            transition: transform var(--transition-fast);
+            cursor: pointer;
+        }
+
+        .alert-card:hover {
+            transform: translateX(5px);
+            background: rgba(255,255,255, 0.05);
+        }
+
+        .alert-card.info { border-left-color: var(--accent-primary); }
+        .alert-card.warning { border-left-color: var(--accent-warning); }
+        .alert-card.urgent { border-left-color: var(--accent-danger); }
+
+        .alert-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+        }
+
+        .alert-title {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .alert-time {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .alert-body {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+        
+    </style>
+</head>
+<body>
+    <div id="app" class="app-container">
+        
+        <div class="alerts-layout">
+            
+            <!-- Compose Alert -->
+            <div class="glass-card compose-section delay-1">
+                <h3 style="margin-bottom: 24px;">Send New Alert</h3>
+                
+                <form id="send-alert-form">
+                    <div class="alert-type-selector">
+                        <div class="type-btn active info" data-type="info">
+                            <i class='bx bx-info-circle'></i> Info
+                        </div>
+                        <div class="type-btn warning" data-type="warning">
+                            <i class='bx bx-error'></i> Warning
+                        </div>
+                        <div class="type-btn urgent" data-type="urgent">
+                            <i class='bx bx-error-circle'></i> Urgent
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Recipients (Store Location/Staff)</label>
+                        <select class="form-control">
+                            <option value="all">All Staff</option>
+                            <option value="managers">Managers Only</option>
+                            <option value="warehouse">Warehouse Team</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Subject</label>
+                        <input type="text" id="alert-subject" class="form-control" placeholder="Brief subject line..." required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Message Details</label>
+                        <textarea id="alert-message" class="form-control" placeholder="Write your message here..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class='bx bx-send'></i> Send Alert
+                    </button>
+                </form>
+            </div>
+
+            <!-- Reading Inbox -->
+            <div class="glass-card inbox-section delay-2">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                    <h3>Alert Inbox</h3>
+                    <button class="btn btn-secondary" style="padding: 4px 10px; font-size: 0.8rem;">Mark all as read</button>
+                </div>
+
+                <div id="alert-list" style="display: flex; flex-direction: column; gap: 12px;">
+                    <!-- Inserted by JS -->
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/alerts.js"></script>
+</body>
+</html>

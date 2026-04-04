@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Stock | Login</title>
+    <!-- Boxicons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        /* Specific Login Styles */
+        body {
+            justify-content: center;
+            align-items: center;
+            overflow: hidden; /* Prevent scrolling during login */
+        }
+        
+        .glowing-orb {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-tertiary));
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.5;
+            z-index: 0;
+            animation: floatOrb 10s infinite alternate ease-in-out;
+        }
+
+        .orb-1 { top: 10%; left: 20%; }
+        .orb-2 { bottom: 10%; right: 20%; background: linear-gradient(135deg, var(--accent-success), var(--accent-secondary)); }
+
+        @keyframes floatOrb {
+            0% { transform: translateY(0) scale(1); }
+            100% { transform: translateY(-50px) scale(1.1); }
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 450px;
+            z-index: 10;
+            position: relative;
+        }
+
+        .auth-card {
+            padding: 40px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .auth-logo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 32px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .auth-logo i {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-tertiary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .auth-title {
+            font-size: 1.75rem;
+            margin-bottom: 8px;
+        }
+
+        .auth-subtitle {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .input-icon-wrap {
+            position: relative;
+        }
+
+        .input-icon-wrap i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            transition: color var(--transition-fast);
+        }
+
+        .input-icon-wrap .form-control {
+            padding-left: 48px;
+        }
+
+        .input-icon-wrap .form-control:focus + i {
+            color: var(--accent-primary);
+        }
+
+        .auth-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            font-size: 0.85rem;
+        }
+
+        .auth-actions a {
+            color: var(--accent-primary);
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+
+        .auth-actions a:hover {
+            color: var(--accent-tertiary);
+            text-shadow: 0 0 8px rgba(240, 147, 251, 0.5);
+        }
+
+        .btn-auth {
+            width: 100%;
+            padding: 14px;
+            font-size: 1.1rem;
+            margin-bottom: 24px;
+        }
+
+        .auth-toggle {
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .auth-toggle a {
+            color: var(--accent-primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Forms Slider Logic */
+        .forms-slider {
+            display: flex;
+            width: 200%;
+            transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .form-section {
+            width: 50%;
+            padding: 0 5px; /* slight padding to prevent clipping of shadows */
+        }
+
+        .show-signup .forms-slider {
+            transform: translateX(-50%);
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Background Effects -->
+    <div class="glowing-orb orb-1"></div>
+    <div class="glowing-orb orb-2"></div>
+
+    <div class="auth-container slide-up">
+        <div class="glass-card auth-card">
+            
+            <div class="auth-header">
+                <div class="auth-logo">
+                    <i class='bx bx-cube-alt'></i>
+                </div>
+                <h1 class="auth-title">Smart Stock</h1>
+                <p class="auth-subtitle" id="auth-desc">Welcome back! Please login to your account.</p>
+            </div>
+
+            <div style="overflow: hidden;">
+                <div class="forms-slider" id="forms-slider">
+                    
+                    <!-- Login Form -->
+                    <div class="form-section">
+                        <form id="login-form">
+                            <div class="form-group">
+                                <label class="form-label">Email Address</label>
+                                <div class="input-icon-wrap">
+                                    <input type="email" class="form-control" placeholder="admin@smartstock.com" required value="admin@smartstock.com">
+                                    <i class='bx bx-envelope'></i>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Password</label>
+                                <div class="input-icon-wrap">
+                                    <input type="password" class="form-control" placeholder="••••••••" required value="password123">
+                                    <i class='bx bx-lock-alt'></i>
+                                </div>
+                            </div>
+
+                            <div class="auth-actions">
+                                <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                    <input type="checkbox" style="accent-color: var(--accent-primary);"> Remember me
+                                </label>
+                                <a href="#">Forgot Password?</a>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-auth">
+                                <span>Sign In</span>
+                                <i class='bx bx-right-arrow-alt'></i>
+                            </button>
+
+                            <div class="auth-toggle">
+                                Don't have an account? <a href="#" id="go-to-signup">Sign Up</a>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Sign Up Form -->
+                    <div class="form-section">
+                        <form id="signup-form">
+                            <div class="form-group">
+                                <label class="form-label">Store Name</label>
+                                <div class="input-icon-wrap">
+                                    <input type="text" class="form-control" placeholder="Enter store name" required>
+                                    <i class='bx bx-store-alt'></i>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Email Address</label>
+                                <div class="input-icon-wrap">
+                                    <input type="email" class="form-control" placeholder="Enter your email" required>
+                                    <i class='bx bx-envelope'></i>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Password</label>
+                                <div class="input-icon-wrap">
+                                    <input type="password" class="form-control" placeholder="Create a password" required>
+                                    <i class='bx bx-lock-alt'></i>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-auth" style="margin-top: 10px;">
+                                <span>Create Account</span>
+                                <i class='bx bx-user-plus'></i>
+                            </button>
+
+                            <div class="auth-toggle">
+                                Already have an account? <a href="#" id="go-to-login">Sign In</a>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script>
+        // Local logic for toggling auth view
+        document.getElementById('go-to-signup').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.querySelector('.auth-card').classList.add('show-signup');
+            document.getElementById('auth-desc').innerText = "Create a new store account to get started.";
+        });
+
+        document.getElementById('go-to-login').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.querySelector('.auth-card').classList.remove('show-signup');
+            document.getElementById('auth-desc').innerText = "Welcome back! Please login to your account.";
+        });
+
+        // Login Form Handler
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = e.target.querySelector('input[type="email"]').value;
+            const password = e.target.querySelector('input[type="password"]').value;
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerHTML;
+            
+            btn.innerHTML = `<i class='bx bx-loader-alt bx-spin'></i> Authenticating...`;
+            btn.disabled = true;
+
+            try {
+                const response = await fetch('/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    alert('Login Failed: ' + data.error);
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                    return;
+                }
+
+                // Store user info in localStorage
+                localStorage.setItem('user', JSON.stringify(data.user));
+                
+                // Redirect to dashboard
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 500);
+            } catch (error) {
+                alert('Login Error: ' + error.message);
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        });
+        
+        // Signup Form Handler
+        document.getElementById('signup-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const inputs = e.target.querySelectorAll('input');
+            const storeName = inputs[0].value;
+            const email = inputs[1].value;
+            const password = inputs[2].value;
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerHTML;
+            
+            btn.innerHTML = `<i class='bx bx-loader-alt bx-spin'></i> Creating Account...`;
+            btn.disabled = true;
+
+            // Get confirm password - need to add it to form first
+            const confirmPassword = prompt('Please confirm your password:');
+            
+            if (!confirmPassword) {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                return;
+            }
+
+            try {
+                const response = await fetch('/signup', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ storeName, email, password, confirmPassword })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    alert('Signup Failed: ' + data.error);
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                    return;
+                }
+
+                alert('Account created successfully! Please log in.');
+                
+                // Switch to login form
+                document.querySelector('.auth-card').classList.remove('show-signup');
+                document.getElementById('auth-desc').innerText = "Welcome back! Please login to your account.";
+                e.target.reset();
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            } catch (error) {
+                alert('Signup Error: ' + error.message);
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

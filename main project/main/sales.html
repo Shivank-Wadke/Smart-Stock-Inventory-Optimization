@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales History - Smart Stock</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <style>
+        /* Sales Page Specific Styles */
+        .sales-hero {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            margin-bottom: 32px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .sales-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .sales-hero h1 {
+            color: white;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .sales-hero p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .summary-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            border: var(--border-glass);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: all var(--transition-base);
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .summary-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--accent-primary), var(--accent-secondary));
+            opacity: 0;
+            transition: opacity var(--transition-fast);
+        }
+
+        .summary-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.3);
+            border-color: rgba(0, 242, 254, 0.3);
+        }
+
+        .summary-card:hover::before {
+            opacity: 1;
+        }
+
+        .card-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .summary-card:nth-child(1) .card-icon {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: white;
+        }
+
+        .summary-card:nth-child(2) .card-icon {
+            background: linear-gradient(135deg, var(--accent-success), #00d4aa);
+            color: white;
+        }
+
+        .summary-card:nth-child(3) .card-icon {
+            background: linear-gradient(135deg, var(--accent-warning), #ffb347);
+            color: white;
+        }
+
+        .summary-card:nth-child(4) .card-icon {
+            background: linear-gradient(135deg, var(--accent-tertiary), var(--accent-danger));
+            color: white;
+        }
+
+        .card-content h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+            background: linear-gradient(135deg, var(--text-primary), var(--text-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .card-content p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .filters-section {
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            border: var(--border-glass);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            margin-bottom: 24px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: end;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 150px;
+        }
+
+        .filter-group label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .filter-group select,
+        .filter-group input {
+            padding: 12px 16px;
+            background: var(--bg-input);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            transition: all var(--transition-fast);
+        }
+
+        .filter-group select:focus,
+        .filter-group input:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px rgba(0, 242, 254, 0.1);
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 12px 24px;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 242, 254, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 242, 254, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--bg-glass);
+            color: var(--text-primary);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--accent-primary);
+        }
+
+        .table-container {
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            border: var(--border-glass);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+
+        .data-table thead {
+            background: linear-gradient(135deg, var(--bg-glass), rgba(255, 255, 255, 0.05));
+        }
+
+        .data-table th {
+            padding: 20px 16px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .data-table td {
+            padding: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            transition: background var(--transition-fast);
+        }
+
+        .data-table tbody tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .data-table tbody tr:hover td {
+            color: var(--accent-primary);
+        }
+
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: var(--radius-full);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-completed {
+            background: rgba(0, 176, 155, 0.2);
+            color: var(--accent-success);
+            border: 1px solid rgba(0, 176, 155, 0.3);
+        }
+
+        .loading, .no-data, .error {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .no-data {
+            color: var(--text-secondary);
+        }
+
+        .error {
+            color: var(--accent-danger);
+        }
+
+        .sales-chart-section {
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            border: var(--border-glass);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .chart-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .sales-hero {
+                padding: 24px;
+                margin-bottom: 24px;
+            }
+
+            .sales-hero h1 {
+                font-size: 2rem;
+            }
+
+            .summary-cards {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .filters-section {
+                padding: 20px;
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filter-group {
+                min-width: auto;
+            }
+
+            .data-table {
+                font-size: 0.85rem;
+            }
+
+            .data-table th,
+            .data-table td {
+                padding: 12px 8px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .summary-card {
+                padding: 20px;
+                flex-direction: column;
+                text-align: center;
+                gap: 16px;
+            }
+
+            .card-icon {
+                width: 56px;
+                height: 56px;
+                font-size: 1.5rem;
+            }
+
+            .card-content h3 {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media print {
+            body {
+                background: #fff;
+                color: #000;
+            }
+
+            .sidebar,
+            .chatbot-widget,
+            .top-header,
+            .header-actions,
+            .sidebar-toggle,
+            .notification {
+                display: none !important;
+            }
+
+            .main-content,
+            .page-content,
+            .content-body {
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+
+            .sales-chart-section,
+            .filters-section,
+            .table-container,
+            .summary-cards {
+                break-inside: avoid-page;
+                page-break-inside: avoid;
+                page-break-after: auto;
+            }
+
+            .chart-container {
+                height: auto !important;
+            }
+
+            canvas {
+                max-width: 100% !important;
+                height: auto !important;
+            }
+        }
+
+        /* Animation Classes */
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .slide-up {
+            animation: slideUp 0.6s ease-out;
+        }
+
+        .scale-in {
+            animation: scaleIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Loading Animation */
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--accent-primary);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div id="app" class="app-container">
+        <div class="content-body">
+            <!-- Hero Section -->
+            <div class="sales-hero fade-in">
+                <h1><i class='bx bx-trending-up'></i> Sales Analytics</h1>
+                <p>Track your sales performance, revenue trends, and customer insights</p>
+            </div>
+
+                <!-- Summary Cards -->
+                <div class="summary-cards">
+                    <div class="summary-card slide-up" style="animation-delay: 0.1s">
+                        <div class="card-icon">
+                            <i class='bx bx-trending-up'></i>
+                        </div>
+                        <div class="card-content">
+                            <h3 id="totalSales">0</h3>
+                            <p>Total Transactions</p>
+                        </div>
+                    </div>
+                    <div class="summary-card slide-up" style="animation-delay: 0.2s">
+                        <div class="card-icon">
+                            <i class='bx bx-money'></i>
+                        </div>
+                        <div class="card-content">
+                            <h3 id="totalRevenue">₹0</h3>
+                            <p>Total Revenue</p>
+                        </div>
+                    </div>
+                    <div class="summary-card slide-up" style="animation-delay: 0.3s">
+                        <div class="card-icon">
+                            <i class='bx bx-package'></i>
+                        </div>
+                        <div class="card-content">
+                            <h3 id="totalItems">0</h3>
+                            <p>Items Sold</p>
+                        </div>
+                    </div>
+                    <div class="summary-card slide-up" style="animation-delay: 0.4s">
+                        <div class="card-icon">
+                            <i class='bx bx-calendar'></i>
+                        </div>
+                        <div class="card-content">
+                            <h3 id="avgOrderValue">₹0</h3>
+                            <p>Avg Order Value</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sales Trend Chart -->
+                <div class="sales-chart-section slide-up" style="animation-delay: 0.5s">
+                    <div class="chart-header">
+                        <h3 class="chart-title"><i class='bx bx-line-chart'></i> Sales Trend</h3>
+                        <div class="chart-controls">
+                            <select id="chartPeriod" style="padding: 8px 12px; background: var(--bg-input); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: var(--radius-md); color: var(--text-primary);">
+                                <option value="7">Last 7 days</option>
+                                <option value="30" selected>Last 30 days</option>
+                                <option value="90">Last 90 days</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="salesTrendChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Filters -->
+                <div class="filters-section slide-up" style="animation-delay: 0.6s">
+                    <div class="filter-group">
+                        <label for="productFilter"><i class='bx bx-package'></i> Product:</label>
+                        <select id="productFilter">
+                            <option value="">All Products</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="startDate"><i class='bx bx-calendar'></i> From:</label>
+                        <input type="date" id="startDate">
+                    </div>
+                    <div class="filter-group">
+                        <label for="endDate"><i class='bx bx-calendar'></i> To:</label>
+                        <input type="date" id="endDate">
+                    </div>
+                    <div class="filter-group">
+                        <label for="minAmount"><i class='bx bx-money'></i> Min Amount:</label>
+                        <input type="number" id="minAmount" placeholder="₹0" min="0" step="0.01">
+                    </div>
+                    <div style="display: flex; gap: 12px; align-items: end;">
+                        <button class="btn-primary" id="refreshBtn">
+                            <i class='bx bx-refresh'></i> Refresh
+                        </button>
+                        <button class="btn-secondary" id="exportBtn">
+                            <i class='bx bx-download'></i> Export
+                        </button>
+                        <button class="btn-secondary" id="printBtn">
+                            <i class='bx bx-printer'></i> Print
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sales Table -->
+                <div class="table-container slide-up" style="animation-delay: 0.7s">
+                    <table class="data-table" id="salesTable">
+                        <thead>
+                            <tr>
+                                <th><i class='bx bx-calendar'></i> Date & Time</th>
+                                <th><i class='bx bx-package'></i> Product</th>
+                                <th><i class='bx bx-hash'></i> Quantity</th>
+                                <th><i class='bx bx-money'></i> Unit Price</th>
+                                <th><i class='bx bx-money'></i> Total Amount</th>
+                                <th><i class='bx bx-user'></i> User</th>
+                                <th><i class='bx bx-trending-up'></i> Profit</th>
+                            </tr>
+                        </thead>
+                        <tbody id="salesTableBody">
+                            <tr>
+                                <td colspan="7" class="loading">
+                                    <div class="loading-spinner"></div>
+                                    Loading sales history...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/sales.js"></script>
+</body>
+</html>

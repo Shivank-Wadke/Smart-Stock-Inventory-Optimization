@@ -1,0 +1,122 @@
+[
+  {
+    "id": "6ca84405-8b7b-4c10-b9be-6a5a421563d4",
+    "timestamp": "2026-04-04T06:03:29.324Z",
+    "action": "SALE",
+    "userId": "system",
+    "details": {
+      "productId": "1",
+      "productName": "MacBook Pro M2",
+      "quantity": 40,
+      "oldStock": 45,
+      "newStock": 5,
+      "totalAmount": 51960
+    },
+    "ip": "system"
+  },
+  {
+    "id": "50866c6f-4d56-477f-a432-520b4cbd54cc",
+    "timestamp": "2026-04-04T06:06:37.391Z",
+    "action": "SALE",
+    "userId": "system",
+    "details": {
+      "productId": "4",
+      "productName": "Sony WH-1000XM5",
+      "quantity": 23,
+      "oldStock": 28,
+      "newStock": 5,
+      "totalAmount": 8004
+    },
+    "ip": "system"
+  },
+  {
+    "id": "90c5c3be-1871-4b58-82fe-5c5a06d3bcbe",
+    "timestamp": "2026-04-04T06:09:50.055Z",
+    "action": "SALE",
+    "userId": "system",
+    "details": {
+      "productId": "1775282980602",
+      "productName": "MacBook Pro",
+      "quantity": 35,
+      "oldStock": 40,
+      "newStock": 5,
+      "totalAmount": 5250000
+    },
+    "ip": "system"
+  },
+  {
+    "id": "6ede2619-37ff-41c4-a76b-8879b1186eb0",
+    "timestamp": "2026-04-04T06:33:43.089Z",
+    "action": "SALE",
+    "userId": "system",
+    "details": {
+      "productId": "1775198442485",
+      "productName": "a",
+      "quantity": 15,
+      "oldStock": 20,
+      "newStock": 5,
+      "totalAmount": 750
+    },
+    "ip": "system"
+  },
+  {
+    "id": "dc4c1c60-bc23-42d0-82a9-8038a4b626cd",
+    "timestamp": "2026-04-04T06:36:24.837Z",
+    "action": "SALE",
+    "userId": "system",
+    "details": {
+      "productId": "2",
+      "productName": "Nike Air Max 270",
+      "quantity": 1,
+      "oldStock": 12,
+      "newStock": 11,
+      "totalAmount": 150
+    },
+    "ip": "system"
+  },
+  {
+    "id": "6e7a6861-be88-452d-9bce-53b9a658b374",
+    "timestamp": "2026-04-04T06:36:25.541Z",
+    "action": "SALE",
+    "userId": "system",
+    "details": {
+      "productId": "2",
+      "productName": "Nike Air Max 270",
+      "quantity": 1,
+      "oldStock": 11,
+      "newStock": 10,
+      "totalAmount": 150
+    },
+    "ip": "system"
+  },
+  {
+    "id": "18aa761a-381d-4f23-a494-e7dacc7dda84",
+    "timestamp": "2026-04-04T06:36:31.319Z",
+    "action": "SALE",
+    "userId": "system",
+    "details": {
+      "productId": "2",
+      "productName": "Nike Air Max 270",
+      "quantity": 1,
+      "oldStock": 10,
+      "newStock": 9,
+      "totalAmount": 150
+    },
+    "ip": "system"
+  },
+  {
+    "id": "f6f7dcd8-fbb5-42b8-a4a2-09c9baa74660",
+    "timestamp": "2026-04-04T06:36:32.060Z",
+    "action": "SALE",
+    "userId": "system",
+    "details": {
+      "productId": "2",
+      "productName": "Nike Air Max 270",
+      "quantity": 1,
+      "oldStock": 9,
+      "newStock": 8,
+      "totalAmount": 150
+    },
+    "ip": "system"
+  }
+]

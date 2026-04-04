@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Smart Stock</title>
+    <!-- Boxicons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        /* Dashboard Specific Styles */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .kpi-card {
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .kpi-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: #fff;
+        }
+
+        .kpi-1 .kpi-icon { background: linear-gradient(135deg, #00f2fe, #4facfe); box-shadow: 0 4px 15px rgba(0, 242, 254, 0.3); }
+        .kpi-2 .kpi-icon { background: linear-gradient(135deg, #00b09b, #96c93d); box-shadow: 0 4px 15px rgba(0, 176, 155, 0.3); }
+        .kpi-3 .kpi-icon { background: linear-gradient(135deg, #fe5196, #f77062); box-shadow: 0 4px 15px rgba(254, 81, 150, 0.3); }
+        .kpi-4 .kpi-icon { background: linear-gradient(135deg, #f093fb, #f5576c); box-shadow: 0 4px 15px rgba(240, 147, 251, 0.3); }
+
+        .kpi-info h3 {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+        }
+
+        .kpi-info .value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .dashboard-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+        }
+
+        @media (max-width: 1200px) {
+            .dashboard-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+        }
+
+        /* Activity Table */
+        .activity-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .activity-table th, .activity-table td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            white-space: nowrap;
+        }
+
+        .activity-table th {
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+
+        .activity-table tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .activity-table td {
+            font-size: 0.95rem;
+        }
+
+        /* Live Feed */
+        .live-feed {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .feed-item {
+            display: flex;
+            gap: 16px;
+            padding: 16px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: var(--radius-sm);
+            border-left: 3px solid transparent;
+            transition: all var(--transition-fast);
+        }
+
+        .feed-item.added { border-left-color: var(--accent-success); }
+        .feed-item.warning { border-left-color: var(--accent-warning); }
+        .feed-item.removed { border-left-color: var(--accent-danger); }
+
+        .feed-item:hover {
+            transform: translateX(5px);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .feed-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--bg-glass);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        
+        .feed-item.added .feed-icon { color: var(--accent-success); }
+        .feed-item.warning .feed-icon { color: var(--accent-warning); }
+        .feed-item.removed .feed-icon { color: var(--accent-danger); }
+
+        .feed-details h4 {
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+        }
+
+        .feed-details p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+    <div id="app" class="app-container">
+        
+        <!-- KPI Cards -->
+        <div class="kpi-grid">
+            <div class="glass-card kpi-card kpi-1 delay-1">
+                <div class="kpi-icon"><i class='bx bx-cube'></i></div>
+                <div class="kpi-info">
+                    <h3>Total Products</h3>
+                    <div class="value counter" id="total-products" data-target="0">0</div>
+                </div>
+            </div>
+            <div class="glass-card kpi-card kpi-2 delay-2">
+                <div class="kpi-icon"><i class='bx bx-dollar-circle'></i></div>
+                <div class="kpi-info">
+                    <h3>Today's Value</h3>
+                    <div class="value">₹<span class="counter" id="inventory-value" data-target="0">0</span></div>
+                </div>
+            </div>
+            <div class="glass-card kpi-card kpi-3 delay-3">
+                <div class="kpi-icon"><i class='bx bx-error-circle'></i></div>
+                <div class="kpi-info">
+                    <h3>Low Stock Alerts</h3>
+                    <div class="value counter" id="low-stock-count" data-target="0">0</div>
+                </div>
+            </div>
+            <div class="glass-card kpi-card kpi-4 delay-4">
+                <div class="kpi-icon"><i class='bx bx-trending-up'></i></div>
+                <div class="kpi-info">
+                    <h3>Top Selling</h3>
+                    <div class="value" style="font-size: 1.2rem; margin-top: 5px;">Wireless Earbuds X</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-layout delay-4">
+            <!-- Recent Activity Table -->
+            <div class="glass-card" style="padding: 24px;">
+                <div class="section-header">
+                    <h2 class="section-title">Recent Inventory Activity</h2>
+                    <a href="products.html" class="btn btn-secondary" style="padding: 6px 14px; font-size: 0.85rem;">View All</a>
+                </div>
+                <div style="overflow-x: auto;">
+                    <table class="activity-table" id="activity-table">
+                        <thead>
+                            <tr>
+                                <th>Product ID</th>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Live Updates Feed -->
+            <div class="glass-card" style="padding: 24px;">
+                <div class="section-header">
+                    <h2 class="section-title">Live Updates <i class='bx bx-radio-circle-marked bx-flashing' style="color: var(--accent-danger);"></i></h2>
+                </div>
+                <div class="live-feed" id="live-feed">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
